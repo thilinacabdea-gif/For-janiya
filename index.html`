@@ -1,0 +1,71 @@
+   <!DOCTYPE html>
+   <html lang="si">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>For My Janiya 💜</title>
+       <style>
+           * { margin: 0; padding: 0; box-sizing: border-box; }
+           body {
+               font-family: 'Arial', sans-serif;
+               background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+               height: 100vh;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               overflow: hidden;
+           }
+          .container {
+               text-align: center;
+               background: rgba(255,255,255,0.25);
+               backdrop-filter: blur(15px);
+               padding: 40px;
+               border-radius: 25px;
+               box-shadow: 0 8px 32px rgba(161, 140, 209, 0.4);
+               max-width: 420px;
+               border: 2px solid rgba(255,255,255,0.4);
+               position: relative;
+           }
+           h1 { color: #6a4c93; font-size: 2.2rem; margin-bottom: 15px; animation: pulse 2s infinite; }
+          .name { color: #9d4edd; font-size: 2.5rem; font-weight: bold; }
+           p { color: #5a189a; font-size: 1.2rem; margin-bottom: 30px; line-height: 1.6; font-weight: 500; }
+          .buttons { display: flex; gap: 15px; justify-content: center; }
+           button { padding: 14px 35px; border: none; border-radius: 50px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+           #yesBtn { background: #c77dff; color: white; }
+           #yesBtn:hover { transform: scale(1.1); background: #9d4edd; }
+           #noBtn { background: #adb5bd; color: white; position: relative; }
+          .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+          .heart { position: absolute; font-size: 25px; animation: fall 3s linear infinite; }
+           #musicBtn { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.3); border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+           @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+           @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+          .hidden { display: none; }
+           #result { color: #6a4c93; font-size: 1.8rem; margin-top: 20px; font-weight: bold; }
+       </style>
+   </head>
+   <body>
+       <div class="container">
+           <button id="musicBtn" onclick="toggleMusic()">🔊</button>
+           <h1>Hey <span class="name">Janiya</span> 💜</h1>
+           <p id="message">මට ඔයා ගැන මතක් වෙන හැම වෙලාවකම හිතට ලොකු සතුටක් දැනෙනවා පැටියෝ...<br>ඔයාටත් මාව එහෙම මතක් වෙනවද? 🥺💕</p>
+           <div class="buttons" id="btnGroup">
+               <button id="yesBtn" onclick="accept()">ඔව් සුදූ 😍</button>
+               <button id="noBtn" onmouseover="runAway()">නෑ 🙄</button>
+           </div>
+           <div id="result" class="hidden"></div>
+       </div>
+       <div class="hearts" id="hearts"></div>
+       <audio id="bgMusic" loop>
+           <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+       </audio>
+       <script>
+           let noCount = 0; let musicPlaying = false;
+           const music = document.getElementById('bgMusic'); const musicBtn = document.getElementById('musicBtn');
+           const messages = ["බොරු කියන්න එපා ඉතින් Janiya 😤", "අනේ Yes ඔබන්නකෝ පැටියෝ 👉👈", "මම දන්නවා ඔයාටත් මාව මතක් වෙනවා කියලා 😏", "හරි හරි තරහා නෑ, දැන් Yes ඔබන්න 💜", "ඔබන්නෙ නැත්තම් මම අඬනවා හොඳේ 😭"];
+           window.addEventListener('click', () => { if(!musicPlaying) { music.play().then(() => { musicPlaying = true; musicBtn.innerText = '🔊'; }).catch(e => console.log("Autoplay blocked")); } }, { once: true });
+           function toggleMusic() { if(musicPlaying) { music.pause(); musicBtn.innerText = '🔇'; } else { music.play(); musicBtn.innerText = '🔊'; } musicPlaying =!musicPlaying; }
+           function runAway() { const btn = document.getElementById('noBtn'); const x = Math.random() * (window.innerWidth - 120); const y = Math.random() * (window.innerHeight - 60); btn.style.position = 'fixed'; btn.style.left = x + 'px'; btn.style.top = y + 'px'; if(noCount < messages.length) { document.getElementById('message').innerHTML = messages[noCount]; noCount++; } if(noCount >= 5) { document.getElementById('noBtn').innerText = "හරි Yes 😂💜"; } if(noCount >= 10) { accept(); } }
+           function accept() { document.getElementById('btnGroup').classList.add('hidden'); document.querySelector('h1').innerText = "මගේ Janiya! 💜💜💜"; document.getElementById('message').innerHTML = "මම දන්නවා පැටියෝ ඔයත් මට ගොඩක් ආදරෙයි කියලා 😘<br>Love you sooo much!"; document.getElementById('result').classList.remove('hidden'); document.getElementById('result').innerText = "මගේ පණ Janiya 💕"; const heartsDiv = document.getElementById('hearts'); heartsDiv.style.display = 'block'; setInterval(() => { const heart = document.createElement('div'); heart.classList.add('heart'); heart.innerText = '💜'; heart.style.left = Math.random() * 100 + 'vw'; heart.style.animationDuration = Math.random() * 2 + 3 + 's'; heartsDiv.appendChild(heart); setTimeout(() => heart.remove(), 5000); }, 200); }
+       </script>
+   </body>
+   </html>
